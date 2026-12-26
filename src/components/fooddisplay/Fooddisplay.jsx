@@ -7,20 +7,20 @@ import "./Fooddisplay.css"
 const Fooddisplay = ({Category}) => {
 
     const {food_list}=useContext(Context)
+    const dishes = food_list.filter((item) => Category==="all" || Category===item.category)
 
   return (
-    <div className='food-display' id='food-display'>
-      <h1>top dishes</h1>
-      <div className="food-i">
-      {food_list.map((item)=>{
-        if(Category==="all" || Category===item.category){
-          return(
-            <Fooditem  id={item._id} name={item.name}  price={item.price}  img={item.image} description={item.description}/>
-        )
-        }
-        })}
+    <section className='container section' id='food-display'>
+      <div className="section-head food-head">
+        <h2>{Category === "all" ? "Top dishes near you" : Category}</h2>
+        <p>{dishes.length} {dishes.length === 1 ? "dish" : "dishes"}</p>
       </div>
-    </div>
+      <div className="food-grid">
+      {dishes.map((item)=>(
+            <Fooditem key={item._id} id={item._id} name={item.name}  price={item.price}  img={item.image} description={item.description}/>
+      ))}
+      </div>
+    </section>
   )
 }
 

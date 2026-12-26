@@ -4,26 +4,22 @@ import "./Exploremenu.css"
 
 const Exploremenu = ({Category,setCategory}) => {
   return (
-    <div className='explore-item' id='explore-menu'>
-        <div className="menu-2">
-            <h1>
-                explore our menu
-            </h1>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Neque maxime corrupti tempora id impedit aliquid, libero rerum quasi. Reprehenderit, molestiae?</p>
+    <section className='container section' id='explore-menu'>
+        <div className="section-head">
+            <h2>Explore our menu</h2>
+            <p>Pick a category to see its dishes. Tap it again to see everything.</p>
         </div>
-        <div className="items">
+        <div className="categories">
             {menu_list.map((item,index)=>{
                 return(
-                    <div  onClick={()=>setCategory(prev=>prev===item.menu_name?"all":item.menu_name)} key={index} className="explore">
-                        <img className={Category===item.menu_name?"active":""}src={item.menu_image} alt="" />
-                        <p>{item.menu_name}</p>
-                    </div>
+                    <button onClick={()=>setCategory(prev=>prev===item.menu_name?"all":item.menu_name)} key={index} className={Category===item.menu_name?"category active":"category"}>
+                        <img src={item.menu_image} alt="" />
+                        <span>{item.menu_name}</span>
+                    </button>
                 )
             })}
         </div>
-        <hr />
-
-    </div>
+    </section>
   )
 }
 

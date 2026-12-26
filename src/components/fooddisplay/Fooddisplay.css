@@ -1,32 +1,24 @@
-.food-i{
-    display: grid;
-    grid-template-columns: 230px 230px 230px 230px 230px 230px;
-    margin-top: 30px;
-    padding: 0px 10px;
-    gap: 20px;
-    row-gap: 50px;
+.food-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
 }
-.food-display{
-    margin: 20px auto;
+
+.food-head p {
+  margin: 0;
+  font-size: 14px;
 }
-.food-display h1{
-    text-transform: capitalize;
-    font-weight: 400;
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
 }
-@media (max-width:480px) {
-    .food-i{
-        display: grid;
-        grid-template-columns: 180px 180px ;
-        padding: 0px 10px;
-        margin-top: 30px;
-        gap: 30px;
-        row-gap: 20px;
-    }
-    .food-display{
-        margin: 20px auto;
-    }
-    .food-display h1{
-        text-transform: capitalize;
-        font-weight: 600;
-    }
+
+@media (max-width: 640px) {
+  .food-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }

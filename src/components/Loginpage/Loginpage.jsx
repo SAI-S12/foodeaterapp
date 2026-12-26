@@ -1,27 +1,33 @@
 import React, { useState } from 'react'
 import "./Loginpage.css"
-import { assets } from '../../assets/food del assets (1)/frontend_assets/assets'
+import { RxCross1 } from "react-icons/rx";
 
 const Loginpage = ({ setShowLogin }) => {
-    const [Cstate, setcState] = useState("Sign-In")
+    const [Cstate, setcState] = useState("Login")
+    const isSignUp = Cstate === "Sign up"
     return (
-        <div className='back'>
-            <form action=" " className="login-pop">
-                <div className="log">
-                    <h2>{Cstate}</h2>
-                    <img onClick={() => setShowLogin(false)} src={assets.cross_icon} alt="" />
+        <div className='overlay' onClick={() => setShowLogin(false)}>
+            <form action=" " className="login-pop" onClick={(e) => e.stopPropagation()}>
+                <div className="login-head">
+                    <div>
+                        <h2>{isSignUp ? "Create account" : "Welcome back"}</h2>
+                        <p className="muted">{isSignUp ? "Sign up to start ordering." : "Login to order your favourites."}</p>
+                    </div>
+                    <button type="button" className="icon-btn" aria-label="Close" onClick={() => setShowLogin(false)}><RxCross1 /></button>
                 </div>
-                <div className="pop-inp">
-                    {Cstate==="Sign-up"?<></>:<input type="text" placeholder='your name' />}<br/>
-                    <input type="text" placeholder='your email' /><br />
-                    <input type="text" placeholder="password" /><br />
+                <div className="login-fields">
+                    {isSignUp ? <input className="input" type="text" placeholder='Your name' /> : null}
+                    <input className="input" type="text" placeholder='Your email' />
+                    <input className="input" type="password" placeholder="Password" />
                 </div>
-                <button>{Cstate === "sign-in" ? "create acccount" : "Login"}</button>
-                <div className="con">
-                    <input type="checkbox" name="" id="" />
-                    <p>by continuig , i agree to the terms of use & privacy policy</p>
-                </div>
-                {Cstate === "Sign-up" ? <p className='a1'>create an account ? <span className='a2' onClick={()=>setcState("Sign-In")}>Register here</span></p> : <p className='b1'>already have an account ? <span onClick={()=>setcState("Sign-up")} className='b2'>login here</span></p>}
+                <button className="btn btn-block">{isSignUp ? "Create account" : "Login"}</button>
+                <label className="terms">
+                    <input type="checkbox" />
+                    <span>By continuing, I agree to the terms of use &amp; privacy policy.</span>
+                </label>
+                {isSignUp
+                    ? <p className='switch'>Already have an account? <span onClick={()=>setcState("Login")}>Login here</span></p>
+                    : <p className='switch'>New to fenceHouse? <span onClick={()=>setcState("Sign up")}>Create an account</span></p>}
             </form>
         </div>
     )

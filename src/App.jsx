@@ -14,12 +14,14 @@ const App = () => {
   return (
     <>
        {showLogin?<Loginpage setShowLogin={setShowLogin}/>:<> </>}
-      <div className='kl'>
+      <div className='app'>
         <Navbar setShowLogin={setShowLogin} />
-        <Routes>
-          <Route path='/' element={<Home />} />
-          <Route path='*' element={<Cart />} />
-        </Routes>
+        <main>
+          <Routes>
+            <Route path='/' element={<Home />} />
+            <Route path='*' element={<Cart />} />
+          </Routes>
+        </main>
         <Footer />
       </div>
     </>

@@ -8,27 +8,26 @@ const Fooditem = ({id,price,description,name,img}) => {
     const{cartItems,addProduct,removeProduct}=useContext(Context)
 
   return (
-    <div className='foo-item'>
-        <div className="foo-ite">
-            <img className='food-img1' src={img} alt="" />
+    <div className='food-card'>
+        <div className="food-media">
+            <img src={img} alt={name} loading="lazy" />
             {!cartItems[id]
             ?
-            <button className='add' onClick={()=>addProduct(id)}>Add To Cart</button>: 
+            <button className='food-add' aria-label={`Add ${name} to cart`} onClick={()=>addProduct(id)}>+</button>:
             <div className='counter'>
-                  <img onClick={()=>removeProduct(id)} src={assets.remove_icon_red} alt="" />
-                  <p>{cartItems[id]}</p>
-                  <img  onClick={()=>addProduct(id)}src={assets.add_icon_green} alt="" />
+                  <button aria-label="Remove one" onClick={()=>removeProduct(id)}>−</button>
+                  <span>{cartItems[id]}</span>
+                  <button aria-label="Add one" onClick={()=>addProduct(id)}>+</button>
             </div> }
         </div>
         <div className="food-info">
-            <div className="food-rating">
+            <div className="food-title">
                 <p>{name}</p>
-                <img src={assets.rating_starts} alt="" />
+                <img src={assets.rating_starts} alt="Rated 4 stars" />
             </div>
-            <p className="descrip">{description}</p>
-            <p className="prize">${price}</p>
+            <p className="food-desc">{description}</p>
+            <p className="food-price">${price}</p>
         </div>
-
     </div>
   )
 }

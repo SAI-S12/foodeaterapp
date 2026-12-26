@@ -1,43 +1,65 @@
 import React from 'react'
 import "./Footer.css"
-import { assets } from '../../assets/food del assets (1)/frontend_assets/assets'
+import { FiMail, FiPhone, FiArrowUpRight } from "react-icons/fi";
+import { FaFacebookF, FaTwitter, FaLinkedinIn } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <div className='footer' id="foot">
-        <div className="ft-content">
-            <div className="left">
-                <h1>fence<span>House</span></h1>
-                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Minus placeat facere repudiandae perferendis, laboriosam iste quibusdam quaerat at ex beatae?</p>
-                 <div className="sicons">
-                    <img src={assets.facebook_icon} alt="" />
-                    <img src={assets.twitter_icon} alt="" />
-                    <img src={assets.linkedin_icon} alt="" />
+    <footer className='footer' id="foot">
+      <div className="container">
+        <div className="footer-cta">
+          <div>
+            <h3>Hungry? We&apos;ve got you.</h3>
+            <p>Hot, fresh meals delivered to your door.</p>
+          </div>
+          <a href="#explore-menu" className="btn">Order now</a>
+        </div>
+
+        <div className="footer-grid">
+            <div className="footer-brand">
+                <span className="brand">fence<span>House</span></span>
+                <p>Fresh, tasty meals from the kitchen to your door. Order in minutes and enjoy every bite.</p>
+                 <div className="socials">
+                    <span aria-label="Facebook"><FaFacebookF /></span>
+                    <span aria-label="Twitter"><FaTwitter /></span>
+                    <span aria-label="LinkedIn"><FaLinkedinIn /></span>
                  </div>
             </div>
-            <div className="middle">
-                <h2>company</h2>
-                <ul>
-                    <li>home</li>
-                    <li>about us</li>
-                    <li>delivary</li>
-                    <li>privacy policy</li>
+            <div>
+                <h4>Company</h4>
+                <ul className="footer-links">
+                    <li><a href="#header">Home</a></li>
+                    <li><a href="#explore-menu">Menu</a></li>
+                    <li><a href="#app12">Mobile app</a></li>
+                    <li>Delivery</li>
                 </ul>
             </div>
-            <div className="right">
-              <h2>Get In Touch</h2>
-              <ul>
+            <div>
+              <h4>Get in touch</h4>
+              <ul className="footer-contact">
                 <li>
-                    +91923567325</li>
-                <li>conatct@cheesecakefactory.com</li>
+                  <span className="contact-icon"><FiPhone /></span>
+                  <div><small>Call us</small><span>+91923567325</span></div>
+                </li>
+                <li>
+                  <span className="contact-icon"><FiMail /></span>
+                  <div><small>Email</small><span>contact@fencehouse.com</span></div>
+                </li>
               </ul>
             </div>
         </div>
-      <hr />
-      <p className='footer2'>copy-rights 2024 @totamo.com-ALL Right Reserved</p>
-    </div>
+
+        <div className='footer-bottom'>
+          <p>© 2024 fencehouse.com · All rights reserved</p>
+          <div className="footer-legal">
+            <span>Privacy policy</span>
+            <span>Terms of use</span>
+            <a href="#header" className="to-top">Back to top <FiArrowUpRight /></a>
+          </div>
+        </div>
+      </div>
+    </footer>
   )
 }
 
 export default Footer
-
